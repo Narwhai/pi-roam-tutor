@@ -1,0 +1,466 @@
+/* Pi's page, or a personal palette (roman.themes) while one is on. One accent, spent on levels and the next step. */
+.theme {
+	--bg: var(--roman-canvas, light-dark(#fbfbfa, #131416));
+	--fg: var(--roman-ink, light-dark(#1a1c1f, #e9eaec));
+	--quiet: var(--roman-muted, light-dark(#5a6068, #a0a6ae));
+	--accent: var(--roman-link, light-dark(#1b6b50, #6fcfa8));
+	--warn: light-dark(#9a4b00, #f0a860);
+	--bad: light-dark(#b3261e, #ff9a92);
+	--line: color-mix(in srgb, var(--fg) 14%, transparent);
+	--hover: color-mix(in srgb, var(--fg) 6%, transparent);
+	background: var(--bg);
+	color: var(--fg);
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+:where(.theme) :where(h1, h2, h3, p, ul, ol, blockquote, fieldset) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+}
+:where(.theme) :where(ul, ol) {
+	list-style: none;
+}
+.page :is(button, a, input, textarea):focus-visible,
+.rail button:focus-visible,
+.asks button:focus-visible,
+.crumbs a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.crumbs {
+	display: flex;
+	flex: none;
+	gap: 1.25rem;
+	padding: 0.5rem 1rem;
+	border-bottom: 1px solid var(--line);
+	font-size: 0.8125rem;
+}
+.crumbs a {
+	color: var(--quiet);
+	text-decoration: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.crumbs a:hover {
+	color: var(--fg);
+	text-decoration: underline;
+}
+.crumbs .end {
+	margin-left: auto;
+	flex: none;
+}
+
+/* The shelf and a course */
+.page {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 66rem;
+	margin: 0 auto;
+	padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 5rem;
+	overflow: auto;
+	flex: 1;
+	min-height: 0;
+}
+.titled {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	justify-content: space-between;
+}
+.page h1 {
+	font-size: clamp(1.6rem, 4vw, 2.25rem);
+	line-height: 1.15;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.page h2,
+.rail h2 {
+	font-size: 1rem;
+	font-weight: 600;
+}
+.page h2 {
+	margin-bottom: 0.75rem;
+}
+.goal {
+	max-width: 60ch;
+	margin-top: 0.5rem;
+	color: var(--quiet);
+}
+.quiet {
+	color: var(--quiet);
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.5rem 0;
+}
+.titled > .primary,
+.actions > * {
+	font: inherit;
+	font-weight: 550;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	padding: 0.5rem 0.95rem;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: transparent;
+}
+.actions > :hover {
+	background: var(--hover);
+}
+.titled > .primary,
+.actions > .primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--bg);
+}
+.titled > .primary:hover,
+.actions > .primary:hover {
+	background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+}
+.actions > :disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+.text {
+	font: inherit;
+	font-size: 0.8125rem;
+	padding: 0.25rem 0;
+	border: 0;
+	background: none;
+	color: var(--quiet);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.text:hover {
+	color: var(--fg);
+}
+.shelf {
+	margin-top: 1.75rem;
+	border-top: 1px solid var(--line);
+}
+.shelf a {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem 1.25rem;
+	padding: 1rem 0.5rem;
+	border-bottom: 1px solid var(--line);
+	color: inherit;
+	text-decoration: none;
+}
+.shelf a:hover {
+	background: var(--hover);
+}
+.shelf a > span:first-child {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.shelf b {
+	display: block;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	gap: 2.5rem clamp(2rem, 5vw, 4rem);
+	margin-top: 2rem;
+}
+.lessons li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 1rem;
+	padding: 0.6rem 0;
+	border-top: 1px solid var(--line);
+	color: var(--quiet);
+	font-size: 0.875rem;
+}
+.lessons a {
+	color: var(--fg);
+	font-weight: 550;
+}
+.lessons p {
+	grid-column: 1 / -1;
+}
+
+/* New course */
+.form {
+	display: grid;
+	gap: 1.25rem;
+	max-width: 40rem;
+}
+.form :is(label, legend) {
+	font-weight: 550;
+}
+.form :is(input:not([type="radio"]), textarea) {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	margin-top: 0.35rem;
+	padding: 0.55rem 0.7rem;
+	font: inherit;
+	font-weight: 400;
+	color: inherit;
+	background: transparent;
+	border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+	border-radius: 6px;
+	resize: vertical;
+}
+.form ::placeholder {
+	color: var(--quiet);
+	opacity: 1;
+}
+.form .big input {
+	margin-top: 1rem;
+	padding: 0.7rem 0.85rem;
+	font-size: 1.25rem;
+}
+.form legend {
+	padding: 0;
+}
+.form fieldset label {
+	display: block;
+	margin-top: 0.35rem;
+	font-weight: 400;
+}
+.form input[type="radio"] {
+	accent-color: var(--accent);
+	margin: 0 0.35rem 0 0;
+}
+.form .actions {
+	margin: 0;
+}
+
+/* The map */
+.map {
+	display: grid;
+	gap: 1.5rem;
+}
+.map section > header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	justify-content: space-between;
+	align-items: baseline;
+	padding-bottom: 0.4rem;
+}
+.map h3 {
+	font-weight: 600;
+}
+.map section[data-phase="later"] {
+	color: var(--quiet);
+}
+.map section[data-phase="later"] h3 {
+	font-weight: 400;
+}
+.phase {
+	font-size: 0.8125rem;
+	color: var(--quiet);
+}
+section[data-open="true"] .phase {
+	color: var(--accent);
+}
+.skill {
+	border-top: 1px solid var(--line);
+}
+.skill > button {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
+	padding: 0.55rem 0.25rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.skill > button:hover {
+	background: var(--hover);
+}
+.skillName {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.due {
+	flex: none;
+	font-size: 0.8125rem;
+	font-weight: 550;
+	color: var(--warn);
+}
+.skillName .due {
+	display: block;
+}
+.notches {
+	flex: none;
+	display: flex;
+	gap: 3px;
+	padding-bottom: 5px;
+}
+.notches span {
+	position: relative;
+	width: 14px;
+	height: 9px;
+	background: color-mix(in srgb, var(--fg) 13%, transparent);
+	transition: background 0.4s ease-out;
+}
+.notches span[data-on="true"] {
+	background: var(--accent);
+}
+/* The target: a line under the notch to reach. */
+.notches span[data-target="true"]::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 -5px;
+	height: 2px;
+	background: var(--quiet);
+}
+.meter {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--quiet);
+}
+.track {
+	width: 6rem;
+	height: 4px;
+	background: color-mix(in srgb, var(--fg) 13%, transparent);
+}
+.track > span {
+	display: block;
+	height: 100%;
+	background: var(--accent);
+}
+.evidence {
+	display: grid;
+	gap: 0.5rem;
+	padding: 0.25rem 0.25rem 1rem;
+	font-size: 0.875rem;
+}
+.evidence .text {
+	justify-self: start;
+}
+.wrong {
+	color: var(--warn);
+}
+.evidence li {
+	padding: 0.5rem 0;
+	border-top: 1px dashed var(--line);
+	overflow-wrap: anywhere;
+}
+.evidence blockquote {
+	margin: 0.2rem 0;
+	color: var(--quiet);
+	white-space: pre-wrap;
+}
+.evidence code {
+	font-family: ui-monospace, monospace;
+	font-size: 0.92em;
+}
+.evidence small {
+	font-size: 0.8125rem;
+	color: var(--quiet);
+}
+.evidence li[data-result="pass"] b {
+	color: var(--accent);
+}
+.evidence li[data-result="fail"] b {
+	color: var(--bad);
+}
+
+/* A lesson */
+.lesson {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	position: relative;
+}
+.lesson > :first-child {
+	flex: 1;
+	min-width: 0;
+}
+.chat {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	min-width: 0;
+}
+.rail {
+	flex: 0 0 clamp(17rem, 25vw, 22rem);
+	box-sizing: border-box;
+	padding: 1rem;
+	border-left: 1px solid var(--line);
+	overflow: auto;
+	background: var(--bg);
+	font-size: 0.875rem;
+}
+.rail .map {
+	margin-top: 1rem;
+}
+.asks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	padding: 0.35rem 0;
+}
+.asks button {
+	font: inherit;
+	font-size: 0.8125rem;
+	padding: 0.2rem 0.65rem;
+	color: var(--quiet);
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	cursor: pointer;
+}
+.asks button:hover:enabled {
+	color: var(--fg);
+	background: var(--hover);
+}
+@media (max-width: 47.999rem) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.shelf a {
+		flex-wrap: wrap;
+	}
+	.shelf a > span:first-child {
+		flex-basis: 100%;
+	}
+	.rail {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		border: 0;
+	}
+	.asks button {
+		padding-block: 0.45rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.notches span {
+		transition: none;
+	}
+}

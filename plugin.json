@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "roman.tutor",
+	"version": "0.1.0",
+	"title": "Tutor",
+	"description": "Learn a topic or skill with a Socratic tutor. Courses keep a skill map, the evidence behind every level, spaced reviews and a final assessment, across as many lessons as it takes.",
+	"icon": "neurology",
+	"requires": ["pi.coding", "pi.sessions", "pi.transcript"]
+}
